@@ -20,9 +20,7 @@ MVSNode::MVSNode(const std::string &program_name) : Node(program_name) {
     const auto image_topic = get_parameter("image_topic").as_string();
 
     // 设置服务质量（QoS）
-    rclcpp::QoS qos(rclcpp::QoSInitialization(RMW_QOS_POLICY_HISTORY_KEEP_LAST, 1000));
-    qos.reliability(rclcpp::ReliabilityPolicy::Reliable);
-    qos.durability(rclcpp::DurabilityPolicy::SystemDefault);
+    const rclcpp::SensorDataQoS qos;
 
     // 创建图像发布
     RCLCPP_INFO(get_logger(), "%s image topic: %s", camera_label_.c_str(), image_topic.c_str());
